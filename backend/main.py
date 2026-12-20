@@ -1,14 +1,50 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from api.ticket_routes import router as ticket_router
 from api.incident_routes import router as incident_router
+from auth import router as auth_router
+
 
 app = FastAPI(
     title="Enterprise AI Service Desk API"
 )
 
 
-app.include_router(ticket_router)
-app.include_router(incident_router)
+# =========================
+# CORS Configuration
+# =========================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# =========================
+# Register Routers
+# =========================
+
+app.include_router(
+    ticket_router,
+    prefix="/api/v1"
+)
+
+app.include_router(
+    incident_router,
+    prefix="/api/v1"
+)
+
+app.include_router(
+    auth_router
+)
+
+
+# =========================
+# Home
+# =========================
 
 @app.get("/")
 def home():

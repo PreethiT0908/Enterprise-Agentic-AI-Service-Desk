@@ -1,12 +1,33 @@
+# Python environments
 venv/
+.venv/
 backend/venv/
 
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
+# Secrets
 .env
+.env.*
+!.env.example
 
+# IDE
 .idea/
 .vscode/
 
+# Databases
 *.db
+*.sqlite3
+
+# Flutter generated files
+mobile_app/.dart_tool/
+mobile_app/build/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+
+# Logs
+*.log
+
+# Backup files
+backup/

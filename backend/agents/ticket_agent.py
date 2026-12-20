@@ -10,5 +10,6 @@ def create_ticket(category, priority, summary):
         "status": "OPEN",
         "category": category,
         "priority": priority,
-        "summary": summary
+        "summary": summary,
+        "assigned_team": None
     }

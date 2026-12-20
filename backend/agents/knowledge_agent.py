@@ -1,3 +1,4 @@
+
 # agents/knowledge_agent.py
 
 knowledge_base = {
@@ -28,6 +29,17 @@ knowledge_base = {
         "Restart network adapter",
         "Verify IP configuration",
         "Check DNS settings"
+    ],
+
+    "Server": [
+        "Check whether the file server is reachable",
+        "Verify server availability with the server administrator",
+        "Check network connectivity and DNS resolution",
+        "Verify shared folder path",
+        "Check user access permissions",
+        "Verify file-sharing service status",
+        "Check server storage availability",
+        "Escalate persistent server issues to the server administrator"
     ],
 
     "Email": [

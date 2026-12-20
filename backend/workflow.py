@@ -1,4 +1,6 @@
+
 from agents.incident_agent import analyze_incident
+from agents.validation_agent import validate_incident
 from agents.knowledge_agent import search_knowledge
 from agents.troubleshooting_agent import get_troubleshooting_steps
 from agents.automation_agent import automate_resolution
@@ -10,189 +12,108 @@ from agents.notification_agent import send_notification
 from services.ticket_service import save_ticket
 
 
+def run_workflow(incident_text, employee_username=None):
 
-def run_workflow(incident_text):
+    # 1. Incident Analysis
+    incident = analyze_incident(incident_text)
+    print("\nINCIDENT ANALYSIS:", incident)
 
-    # -----------------------------
-    # Incident Analysis Agent
-    # -----------------------------
+    if not isinstance(incident, dict) or "error" in incident:
+        return {
+            "incident": incident,
+            "validation": {
+                "valid": False,
+                "reason": "Incident analysis failed"
+            },
+            "incident_status": "INVALID",
+            "message": "Incident analysis failed."
+        }
 
-    incident = analyze_incident(
-        incident_text
-    )
+    # 2. Validation
+    validation = validate_incident(incident)
+    print("\nVALIDATION:", validation)
 
-    print("\nINCIDENT ANALYSIS")
-    print(incident)
+    if not validation["valid"]:
+        return {
+            "incident": incident,
+            "validation": validation,
+            "incident_status": "INVALID",
+            "message": "No valid incident detected. Ticket not created."
+        }
 
+    # 3. Knowledge Agent
+    knowledge = search_knowledge(incident["category"])
+    print("\nKNOWLEDGE:", knowledge)
 
-
-    # -----------------------------
-    # Knowledge Agent
-    # -----------------------------
-
-    knowledge = search_knowledge(
-        incident["category"]
-    )
-
-    print("\nKNOWLEDGE BASE")
-    print(knowledge)
-
-
-
-    # -----------------------------
-    # Troubleshooting Agent
-    # -----------------------------
-
+    # 4. Troubleshooting Agent
     troubleshooting = get_troubleshooting_steps(
         incident["category"]
     )
+    print("\nTROUBLESHOOTING:", troubleshooting)
 
-    print("\nTROUBLESHOOTING")
-    print(troubleshooting)
-
-
-
-    # -----------------------------
-    # Automation Agent
-    # -----------------------------
-
+    # 5. Automation Agent
     automation = automate_resolution(
         incident["category"]
     )
+    print("\nAUTOMATION:", automation)
 
-    print("\nAUTOMATION")
-    print(automation)
+    # 6. Decision Agent
+    decision = make_decision(automation)
+    print("\nDECISION:", decision)
 
+    result = {
+        "incident": incident,
+        "validation": validation,
+        "knowledge": knowledge,
+        "troubleshooting": troubleshooting,
+        "automation": automation,
+        "decision": decision
+    }
 
+    # 7. If resolved, close incident
+    if decision["resolved"]:
+        result["incident_status"] = "RESOLVED"
+        result["ticket"] = None
+        result["message"] = (
+            "Issue resolved successfully. No ticket created."
+        )
+        print("\nINCIDENT RESOLVED - NO TICKET CREATED")
+        return result
 
-    # -----------------------------
-    # Decision Agent
-    # -----------------------------
+    # 8. Route to support team
+    routing = route_ticket(incident["category"])
+    print("\nROUTING:", routing)
 
-    decision = make_decision(
-        automation
+    # 9. Create ticket
+    ticket = create_ticket(
+        incident["category"],
+        incident["urgency"],
+        incident["summary"]
     )
 
-    print("\nDECISION")
-    print(decision)
-
-
-
-    # =============================
-    # CASE 1: Automatically Resolved
-    # =============================
-
-    if decision["resolved"]:
-
-        return {
-
-            "incident": incident,
-
-            "knowledge": knowledge,
-
-            "troubleshooting": troubleshooting,
-
-            "automation": automation,
-
-            "decision": decision,
-
-            "message": "Issue resolved automatically"
-
-        }
-
-
-
-    # =============================
-    # CASE 2: Create Ticket
-    # =============================
-
-    else:
-
-
-        ticket = create_ticket(
-
-            incident["category"],
-
-            incident["urgency"],
-
-            incident["summary"]
-
-        )
-
-
-        print("\nTICKET")
-        print(ticket)
-
-
-
-        # Save to PostgreSQL
-
-        save_ticket(ticket)
-
-
-        print(
-            "\nTICKET SAVED TO DATABASE"
-        )
-
-
-
-        # Routing Agent
-
-        routing = route_ticket(
-
-            ticket["category"]
-
-        )
-
-
-        print("\nROUTING")
-        print(routing)
-
-
-
-        # Notification Agent
-
-        notification = send_notification(
-
-            ticket["ticket_id"],
-
-            routing["assigned_team"]
-
-        )
-
-
-        print("\nNOTIFICATION")
-        print(notification)
-
-
-
-        return {
-
-
-            "incident": incident,
-
-
-            "knowledge": knowledge,
-
-
-            "troubleshooting": troubleshooting,
-
-
-            "automation": automation,
-
-
-            "decision": decision,
-
-
-            "ticket": ticket,
-
-
-            "routing": routing,
-
-
-            "notification": notification,
-
-
-            "message": "Ticket created successfully"
-
-        }
+    ticket["assigned_team"] = routing["assigned_team"]
+    ticket["employee_username"] = employee_username
+    ticket["assigned_engineer"] = None
+
+    print("\nFINAL TICKET:", ticket)
+
+    # 10. Save ticket
+    save_ticket(ticket)
+
+    # 11. Send notification
+    notification = send_notification(
+        ticket["ticket_id"],
+        ticket["assigned_team"]
+    )
+
+    print("\nNOTIFICATION:", notification)
+
+    result.update({
+        "ticket": ticket,
+        "routing": routing,
+        "notification": notification,
+        "incident_status": "OPEN",
+        "message": "Ticket created successfully."
+    })
+
+    return result

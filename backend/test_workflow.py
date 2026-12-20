@@ -1,96 +1,103 @@
-from agents.incident_agent import analyze_incident
-from agents.knowledge_agent import search_knowledge
-from agents.troubleshooting_agent import get_troubleshooting_steps
-from agents.automation_agent import automate_resolution
-from agents.decision_agent import make_decision
-from agents.ticket_agent import create_ticket
-from agents.routing_agent import route_ticket
-from agents.notification_agent import send_notification
-
-from services.ticket_service import save_ticket
+from workflow import run_workflow
 
 
-def run_workflow():
+def test_service_desk_workflow():
 
-    # Change this line to test different incidents
-    incident_text = "Office printer is offline and not printing documents"
-
-    # Incident Analysis
-    incident = analyze_incident(incident_text)
-
-    print("\nINCIDENT ANALYSIS")
-    print(incident)
-
-    # Knowledge Base
-    knowledge = search_knowledge(
-        incident["category"]
+    # Test Incident
+    incident_text = (
+        "The office printer is offline and not printing documents."
     )
 
-    print("\nKNOWLEDGE BASE")
-    print(knowledge)
 
-    # Troubleshooting
-    troubleshooting = get_troubleshooting_steps(
-        incident["category"]
+    print("\n==============================")
+    print("ENTERPRISE AI SERVICE DESK TEST")
+    print("==============================")
+
+
+    print("\nUSER ISSUE:")
+    print(incident_text)
+
+
+
+    # Run Agent Workflow
+
+    result = run_workflow(
+        incident_text
     )
 
-    print("\nTROUBLESHOOTING")
-    print(troubleshooting)
 
-    # Automation
-    automation = automate_resolution(
-        incident["category"]
-    )
 
-    print("\nAUTOMATION")
-    print(automation)
+    # Final Output
 
-    # Decision
-    decision = make_decision(
-        automation
-    )
+    print("\n==============================")
+    print("FINAL WORKFLOW RESULT")
+    print("==============================")
 
-    print("\nDECISION")
-    print(decision)
 
-    if not decision["resolved"]:
+    print(result)
 
-        # Create Ticket
-        ticket = create_ticket(
-            incident["category"],
-            incident["urgency"],
-            incident["summary"]
+
+
+    # Ticket Details
+
+    if "ticket" in result:
+
+
+        print("\n==============================")
+        print("TICKET DETAILS")
+        print("==============================")
+
+
+        ticket = result["ticket"]
+
+
+        print(
+            "Ticket ID:",
+            ticket["ticket_id"]
         )
 
-        print("\nTICKET")
-        print(ticket)
 
-        # Save Ticket
-        save_ticket(ticket)
+        print(
+            "Status:",
+            ticket["status"]
+        )
 
-        print("\nTICKET SAVED TO DATABASE")
 
-        # Route Ticket
-        routing = route_ticket(
+        print(
+            "Category:",
             ticket["category"]
         )
 
-        print("\nROUTING")
-        print(routing)
 
-        # Notification
-        notification = send_notification(
-            ticket["ticket_id"],
-            routing["assigned_team"]
+        print(
+            "Priority:",
+            ticket["priority"]
         )
 
-        print("\nNOTIFICATION")
-        print(notification)
 
-    else:
+        print(
+            "Assigned Team:",
+            ticket["assigned_team"]
+        )
 
-        print("\nISSUE RESOLVED AUTOMATICALLY")
+
+
+    # Notification
+
+    if "notification" in result:
+
+
+        print("\n==============================")
+        print("NOTIFICATION")
+        print("==============================")
+
+
+        print(
+            result["notification"]
+        )
+
 
 
 if __name__ == "__main__":
-    run_workflow()
+
+    test_service_desk_workflow()

@@ -1,3 +1,5 @@
+
+
 def get_troubleshooting_steps(category):
 
     troubleshooting_db = {
@@ -32,6 +34,17 @@ def get_troubleshooting_steps(category):
             "Restart the router.",
             "Reconnect to the Wi-Fi network.",
             "Verify internet connectivity."
+        ],
+
+        "Server": [
+            "Can you access other network resources?",
+            "Is the file server reachable on the network?",
+            "Are other employees experiencing the same issue?",
+            "Can you access the server using its network address?",
+            "Verify that the shared folder path is correct.",
+            "Check whether your account has permission to access the shared folder.",
+            "Check server availability and file-sharing service status.",
+            "Escalate to the server administrator if the issue continues."
         ]
     }
 
