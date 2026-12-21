@@ -1,4 +1,6 @@
 
+import logging
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from passlib.context import CryptContext
@@ -62,7 +64,6 @@ def login(request: LoginRequest):
                 detail="Invalid username or password"
             )
 
-        # Generate JWT access token
         access_token = create_access_token(
             username=username,
             role=role
@@ -81,6 +82,9 @@ def login(request: LoginRequest):
         raise
 
     except Exception:
+        logging.exception(
+            "Login failed due to an unexpected error"
+        )
         raise HTTPException(
             status_code=500,
             detail="Authentication service error"
