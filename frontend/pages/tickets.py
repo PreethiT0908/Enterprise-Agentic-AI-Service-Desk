@@ -1,4 +1,4 @@
-﻿
+
 # -*- coding: utf-8 -*-
 
 import streamlit as st
@@ -11,8 +11,8 @@ st.set_page_config(
     layout="wide"
 )
 
-API_URL = "http://127.0.0.1:8000/api/v1/tickets"
-HISTORY_API_URL = "http://127.0.0.1:8000/api/v1/ticket-history"
+API_URL = "https://enterprise-agentic-ai-service-desk-4.onrender.com/api/v1/tickets"
+HISTORY_API_URL = "https://enterprise-agentic-ai-service-desk-4.onrender.com/api/v1/ticket-history"
 
 # LOGIN CHECK
 

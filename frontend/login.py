@@ -1,4 +1,4 @@
-﻿import streamlit as st
+import streamlit as st
 import requests
 
 # PAGE CONFIGURATION
@@ -9,7 +9,7 @@ st.set_page_config(
 )
 
 # BACKEND URL
-API_URL = "http://127.0.0.1:8000/api/v1"
+API_URL = "https://enterprise-agentic-ai-service-desk-4.onrender.com/api/v1"
 
 # SESSION INITIALIZATION
 if "authenticated" not in st.session_state:
