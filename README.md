@@ -350,7 +350,19 @@ The project includes an application launcher in `tests/run_app.py`, which starts
 
 Automated unit and integration test coverage is a future improvement.
 
-## 16. Future Enhancements
+## 16. Deployment
+
+The backend API has been successfully deployed on Render.
+
+Deployment configuration:
+- Python version: 3.13
+- Root directory: `backend`
+- Build command: `pip install -r requirements.txt`
+
+The deployed backend requires correctly configured environment variables and database connectivity.
+
+The Streamlit frontend requires separate deployment configuration and an updated API URL to connect to the cloud backend.
+## 17. Future Enhancements
 
 - Complete mobile authentication and integration.
 - Dynamic Support Engineer management.
@@ -361,7 +373,7 @@ Automated unit and integration test coverage is a future improvement.
 - Automated unit and integration testing.
 - Improved production security and deployment configuration.
 
-## 17. Documentation
+## 18. Documentation
 
 Additional project documents are available in the `docs/` directory:
 
@@ -369,7 +381,7 @@ Additional project documents are available in the `docs/` directory:
 - `Project_Report.docx`
 - `workflow.docx`
 
-## 18. Conclusion
+## 19. Conclusion
 
 The Enterprise Agentic AI Service Desk demonstrates how AI-powered incident analysis, automated troubleshooting, ticket management, and role-based dashboards can improve IT support workflows.
 
