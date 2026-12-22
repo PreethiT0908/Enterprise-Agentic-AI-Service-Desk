@@ -63,6 +63,18 @@ knowledge_base = {
         "Force password change on next login"
     ],
 
+    "Hardware": [
+        "Check whether the laptop is connected to its power adapter",
+        "Restart the laptop and check whether the issue continues",
+        "Check available disk space",
+        "Open Task Manager and check CPU and memory usage",
+        "Install pending operating system updates",
+        "Update laptop device drivers",
+        "Check whether the laptop is overheating",
+        "Run hardware diagnostics",
+        "Escalate persistent hardware problems to the IT support team"
+    ],
+
     "Software Installation": [
         "Verify administrator permissions",
         "Check software compatibility",

@@ -1,8 +1,10 @@
 
+# agents/troubleshooting_agent.py
 
 def get_troubleshooting_steps(category):
 
     troubleshooting_db = {
+
         "VPN": [
             "Can you access the internet?",
             "Have you updated your VPN credentials?",
@@ -45,6 +47,19 @@ def get_troubleshooting_steps(category):
             "Check whether your account has permission to access the shared folder.",
             "Check server availability and file-sharing service status.",
             "Escalate to the server administrator if the issue continues."
+        ],
+
+        "Hardware": [
+            "Is your laptop connected to the power adapter?",
+            "Does the laptop become slow immediately after startup?",
+            "Are multiple applications running at the same time?",
+            "Is the laptop overheating?",
+            "How much free disk space is available?",
+            "Check CPU and memory usage in Task Manager.",
+            "Restart the laptop and check whether performance improves.",
+            "Check for pending operating system and driver updates.",
+            "Run the manufacturer's hardware diagnostic tool.",
+            "Contact the IT support team if the problem continues."
         ]
     }
 
